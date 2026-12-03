@@ -1,0 +1,56 @@
+# waritsuke-core
+
+組版の本体。Qt にも原稿の記法にも依存せず、入出力もしない。結果は `Document` と、渡した飾りのコールバックだけで決まる。
+
+## 基本の流れ
+
+```rust
+use waritsuke_core::{Engine, Mode};
+
+let mut engine = Engine::new(); // 使い回すと、変わらなかった段落の結果を再利用する
+let layout = engine.layout(&doc, Mode::Preview { focus: None });
+for page in &layout.pages {
+    for item in page.all_items() { /* 字形の並びと罫 */ }
+}
+for d in &layout.diagnostics { eprintln!("{:?}: {}", d.kind, d.message); }
+```
+
+- `Mode::Preview { focus }`：`focus` の段落（カーソルのある段落）は貪欲法、ほかは段落全体の最適化で行分割する。
+- 差分組版：同じ `Engine` で組み直すと、編集された段落だけを組み直す。結果は全体を組み直したときと一致する。
+
+## 文書（`Document`）
+
+`Document { settings, blocks }`。
+
+- ブロック：`Block::Paragraph`・`Heading`・`Quote`（別行の引用）・`PageBreak`（改ページ・改丁・改段）など。
+- インライン：`InlineKind::Text`・`Ruby`・`TateChuYoko`・`Warichu`・`Emphasis`・`Jidori`・`Kern`・`Space`・`LineBreak`。
+- 段落の設定は `Paragraph::style`。
+
+## 設定（`Settings`）
+
+- 組方向、字の大きさ、字詰め、行送り（`PageSpec`）。
+- ページ：`PageMode::Unpaged`（ページなし）か `PageMode::Paged`（紙、行数、天・ノドの余白、ノンブル `Pagination`、段組 `Columns`）。
+- フォント：`FontSet`（和文・欧文と、字の範囲を指定した上書き `overrides`、字形がないときの代替 `fallback`）。フォントはバイト列（`FontData`）で渡す。名前から探すのは [[waritsuke-texlike]] の役目。
+- JLReq の別の方法の選択：`Rules`（[LIMITATIONS §4](https://github.com/Kiri-Nakuni/waritsuke/blob/main/LIMITATIONS.md)）。
+
+## 柱・ノンブル・飾り
+
+ノンブルは `Pagination::folio_marks`（`FolioMark`）で組み込みのものを置ける。柱や罫は `layout_with` に渡すコールバックで描く。
+
+```rust
+use waritsuke_core::{Canvas, PageInfo, Scaled, TextStyle};
+
+let layout = engine.layout_with(&doc, mode, &|info: &PageInfo, canvas: &mut Canvas| {
+    let Some(title) = info.heading(1) else { return };
+    let style = TextStyle { direction: info.direction(), size: Scaled(65536 * 8 / 10) };
+    let text = canvas.typeset(title, style);
+    let block = info.text_block();
+    canvas.put(&text, (block.x, block.y - info.leading()));
+});
+```
+
+- `PageInfo`：ページの位置と左右、ノンブル、紙と版面の矩形、柱に掲げる見出し。
+- `Canvas`：文書のフォントで一行を組んで置く（`typeset`・`put`）、塗りつぶした矩形（`rule`）。
+- 飾りは `Page::decorations` に本文と分けて入る。
+
+詳しくは `cargo doc -p waritsuke-core --open`。
