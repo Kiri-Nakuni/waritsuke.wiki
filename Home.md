@@ -2,10 +2,12 @@
 
 Qt から使う、和文の縦組・横組のインクリメンタル組版ライブラリ。準拠の目標は W3C の「日本語組版処理の要件」（JLReq）。
 
-この Wiki は、クレートごとの使い方の案内。仕様と設計の正本はリポジトリの文書にある。
+要件定義と設計の正本はこの Wiki にある。版と一緒に変わる文書（変更の記録、今の制限、記法の仕様、JLReq の規則の書き出し）の正本はリポジトリにある。
 
-- [要件定義](https://github.com/Kiri-Nakuni/waritsuke/blob/main/docs/requirements.md)
-- [設計](https://github.com/Kiri-Nakuni/waritsuke/blob/main/docs/design-v0.1.0.md)
+- [[要件定義|Requirements]]（版の計画）
+- [[設計|Design]]
+- [記法の仕様](https://github.com/Kiri-Nakuni/waritsuke/blob/main/docs/texlike.md)
+- [JLReq の規則の書き出し](https://github.com/Kiri-Nakuni/waritsuke/blob/main/docs/jlreq-rules.md)
 - [今の制限](https://github.com/Kiri-Nakuni/waritsuke/blob/main/LIMITATIONS.md)
 - [変更の記録](https://github.com/Kiri-Nakuni/waritsuke/blob/main/CHANGELOG.md)
 

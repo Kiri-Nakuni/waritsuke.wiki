@@ -1,4 +1,6 @@
 - [[Home]]
+- [[要件定義|Requirements]]
+- [[設計|Design]]
 - [[waritsuke-core]]
 - [[waritsuke-texlike]]
 - [[waritsuke-qt]]
