@@ -13,7 +13,7 @@ jafont = "fonts/ja.otf"
 font = "TeX Gyre Termes"
 fallback = "Noto Sans Symbols 2"
 ---
-\ruby{山茶花}{さざんか}の\ruby{親子}{おや|こ}。
+\ruby{山茶花}{さざんか}の\ruby{苗木}{なえ|ぎ}。
 ```
 
 ## 使い方
