@@ -56,7 +56,7 @@ core は画像などの中身を知らない。`Object { key, alt, name }` の `
 
 組版と表示が別のプロセスにある構成（Tauri のバックエンドなど）のため、`Layout::diff(&previous)` が `LayoutDiff`
 （ページ数、描き直すページ、新しいフォント、診断が変わったか）を返す。ページの内容のハッシュは `Page::fingerprint()`
-（XXH3。求め方は API の説明にある）。任意の `serde` feature で、表示リストの型と `LayoutDiff` に `Serialize` が付く。
+で、XXH3 で求める。求め方は API の説明にある。任意の `serde` feature で、表示リストの型と `LayoutDiff` に `Serialize` が付く。
 
 ## メモリ
 
@@ -81,7 +81,7 @@ let layout = engine.layout_with(&doc, mode, &|info: &PageInfo, canvas: &mut Canv
 
 - `PageInfo`：ページの位置と左右、ノンブル、紙と版面の矩形、柱に掲げる見出し。
 - `Canvas`：文書のフォントで一行を組んで置く（`typeset`・`put`）、塗りつぶした矩形（`rule`）、外部オブジェクト
-  （`object`）、名前を付けた領域の公開（`region`。文書の重ねて描くものから名前で指せる）。
+  （`object`）、名前を付けた領域の公開（`region`）。公開した領域は、文書の重ねて描くものから名前で指せる。
 - 飾りは `Page::decorations` に本文と分けて入る。
 
 詳しくは `cargo doc -p waritsuke-core --open`。
