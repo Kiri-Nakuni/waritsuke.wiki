@@ -48,7 +48,8 @@ core は画像などの中身を知らない。`Object { key, alt, name }` の `
 - 重ねて描くもの（`Overlay`）：ページの領域か名前の付いたオブジェクトの箱（`Anchor`）に、`Placement`（領域の辺からの
   距離）で置く。重なりの順は `Layer`（本文の上か下、高さ、名前で指定する上下）から決める。`repeat` で後ろの全ページに
   描く。
-- ページの領域：`Page::regions`（`Region::Paper`・`TextBlock`・`Column(n)`・`Folio(n)` と矩形）。飾りからは
+- ページの領域：`Page::regions`（`Region::Paper`・`TextBlock`・`Column(n)`・`Folio(n)`・`Notes(n)`（段の末尾の
+  注の領域）・`Parallel(kind)`（並列注の領域）・`Named(name)`（飾りが公開した領域）と矩形）。飾りからは
   `PageInfo::regions`。
 
 ## 差分の通知
@@ -79,7 +80,8 @@ let layout = engine.layout_with(&doc, mode, &|info: &PageInfo, canvas: &mut Canv
 ```
 
 - `PageInfo`：ページの位置と左右、ノンブル、紙と版面の矩形、柱に掲げる見出し。
-- `Canvas`：文書のフォントで一行を組んで置く（`typeset`・`put`）、塗りつぶした矩形（`rule`）。
+- `Canvas`：文書のフォントで一行を組んで置く（`typeset`・`put`）、塗りつぶした矩形（`rule`）、外部オブジェクト
+  （`object`）、名前を付けた領域の公開（`region`。文書の重ねて描くものから名前で指せる）。
 - 飾りは `Page::decorations` に本文と分けて入る。
 
 詳しくは `cargo doc -p waritsuke-core --open`。
