@@ -32,9 +32,10 @@ typesetting/                 （Cargo のワークスペース）
 ├─ crates/
 │  ├─ waritsuke-core/           Qt にも記法にも依存しない組版の本体
 │  ├─ waritsuke-texlike/        テスト用の記法（フロントマター＋LaTeX 風）→ 組版の入力
-│  └─ waritsuke-qt/             cxx-qt の QObject と、C++ の描画関数
+│  ├─ waritsuke-qt/             cxx-qt の QObject と、C++ の描画関数
+│  └─ waritsuke-svg/            確認用：表示リストを SVG に描く
 ├─ examples/preview/         テスト用の記法のファイルを開いて表示する QML のアプリ
-└─ tests/fixtures/           黄金テストの原稿と期待値
+└─ tests/fixtures/           機能の見本の原稿（すべて誤りなく組めることを試験する）
 ```
 
 - ライブラリの名前：Waritsuke（割付）。クレート名は `waritsuke-*`。crates.io で `waritsuke`・`waritsuke-core`・
@@ -480,7 +481,9 @@ impl Engine {
 - 単位の換算：TeX82・pTeX と同じ sp の値が出ること（`1in`、`1cm`、`1bp`、`1Q`、`1H` 等。期待値は TeX で
   実際に出した値）。
 - 文字クラス・禁則・空き量：JLReq の表の各行を、表のとおりに引けること。
-- 黄金テスト：`tests/fixtures/*.tex`（テスト用の記法）と、期待する改行の位置・字の位置。
+- 見本の原稿：`tests/fixtures/*.tex` は機能の見本を兼ね、すべてが解析の誤りも組版の診断もなく組めることを試験する
+  （`crates/waritsuke-svg/tests/fixtures.rs`）。
+- 黄金テスト【未】：期待する改行の位置・字の位置。
   JLReq の図例（ルビの掛け、行頭・行末の約物、追い込み・追い出し）から起こす。
   - 期待値の形【仮】：改行の位置の列と、行ごとの調整量を、読める文字列にした差分（スナップショット）。
 - 性質テスト：ランダムな原稿とランダムな編集の列で、キャッシュありの結果とキャッシュなしの結果が等しい。

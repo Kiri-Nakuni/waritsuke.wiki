@@ -6,4 +6,10 @@
 cargo run -p waritsuke-svg --bin waritsuke-render -- tests/fixtures/sample-tate.tex out
 ```
 
-ライブラリとしては `page_svg(&layout, &page, &mut outlines)` で一ページを文字列にする。`Outlines` は字形の輪郭のキャッシュで、ページをまたいで使い回す。
+ページの領域（`\overlay` の位置の基準）の図は `--regions` で作る：
+
+```bash
+cargo run -p waritsuke-svg --bin waritsuke-render -- --regions tests/fixtures/demo-objects-yoko.tex regions.svg
+```
+
+ライブラリとしては `page_svg(&layout, &page, &mut outlines)` で一ページを文字列にする。`Outlines` は字形の輪郭のキャッシュで、ページをまたいで使い回す。`regions_svg(&pages)` は領域の図。

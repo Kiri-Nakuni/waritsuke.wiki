@@ -22,9 +22,12 @@ for d in &layout.diagnostics { eprintln!("{:?}: {}", d.kind, d.message); }
 
 `Document { settings, blocks }`。
 
-- ブロック：`Block::Paragraph`・`Heading`・`Quote`（別行の引用）・`PageBreak`（改ページ・改丁・改段）など。
-- インライン：`InlineKind::Text`・`Ruby`・`TateChuYoko`・`Warichu`・`Emphasis`・`Jidori`・`Kern`・`Space`・`LineBreak`。
-- 段落の設定は `Paragraph::style`。
+- ブロック：`Block::Paragraph`・`Heading`（別行・同行・窓見出し `HeadingForm`、副題）・`Quote`（別行の引用）・
+  `PageBreak`（改ページ・改丁・改段）・`TitlePage`（扉）・`Object`（ブロックの外部オブジェクト）・`Overlay`・
+  `OverlayEnd`（重ねて描くもの）など。
+- インライン：`InlineKind::Text`・`Ruby`・`TateChuYoko`・`Warichu`・`Emphasis`・`Jidori`・`Scripted`（添え字）・
+  `Furiwake`（振分け）・`Note`（注）・`Object`（インラインの外部オブジェクト）・`Kern`・`Space`・`LineBreak`。
+- 段落の設定は `Paragraph::style`、字の書体は `Inline::style`（`InlineStyle`）。
 
 ## 設定（`Settings`）
 
@@ -32,6 +35,32 @@ for d in &layout.diagnostics { eprintln!("{:?}: {}", d.kind, d.message); }
 - ページ：`PageMode::Unpaged`（ページなし）か `PageMode::Paged`（紙、行数、天・ノドの余白、ノンブル `Pagination`、段組 `Columns`）。
 - フォント：`FontSet`（和文・欧文と、字の範囲を指定した上書き `overrides`、字形がないときの代替 `fallback`）。フォントはバイト列（`FontData`）で渡す。名前から探すのは [[waritsuke-texlike]] の役目。
 - JLReq の別の方法の選択：`Rules`（[LIMITATIONS §4](https://github.com/Kiri-Nakuni/waritsuke/blob/main/LIMITATIONS.md)）。
+
+## 外部オブジェクトと重ねて描くもの
+
+core は画像などの中身を知らない。`Object { key, alt, name }` の `key` は描く側が解決する（[[waritsuke-qt]] と
+[[waritsuke-svg]] は原稿のフォルダからのパス）。表示リストには `DisplayItem::Object`（`PlacedObject`：`key`、矩形、
+重なりの深さ）が出る。
+
+- インライン（`InlineObject`）：行の方向の長さと取る行数。`ObjectWrap::Expand` は行送りを広げ、`RunAround` は段落の
+  先頭に置いて後ろの行を回り込ませる。
+- ブロック（`BlockObject`）：段落のように行を取る。
+- 重ねて描くもの（`Overlay`）：ページの領域か名前の付いたオブジェクトの箱（`Anchor`）に、`Placement`（領域の辺からの
+  距離）で置く。重なりの順は `Layer`（本文の上か下、高さ、名前で指定する上下）から決める。`repeat` で後ろの全ページに
+  描く。
+- ページの領域：`Page::regions`（`Region::Paper`・`TextBlock`・`Column(n)`・`Folio(n)` と矩形）。飾りからは
+  `PageInfo::regions`。
+
+## 差分の通知
+
+組版と表示が別のプロセスにある構成（Tauri のバックエンドなど）のため、`Layout::diff(&previous)` が `LayoutDiff`
+（ページ数、描き直すページ、新しいフォント、診断が変わったか）を返す。ページの内容のハッシュは `Page::fingerprint()`
+（XXH3。求め方は API の説明にある）。任意の `serde` feature で、表示リストの型と `LayoutDiff` に `Serialize` が付く。
+
+## メモリ
+
+`Engine` は段落の結果とフォントのキャッシュを持つ。今の文書で使わないフォントは組むたびに捨てる。全部捨てるのは
+`Engine::clear_caches()`。
 
 ## 柱・ノンブル・飾り
 

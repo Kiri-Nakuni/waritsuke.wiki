@@ -27,6 +27,8 @@ target_link_libraries(app PRIVATE Waritsuke::Qt)
 
 - `TypesetDocument`（表示を持たない QObject）と `waritsuke::TypesetWidget`。
 - `waritsuke::renderPage`：ページを `QImage` に描く。
+- 外部オブジェクトは原稿のフォルダからのパスで画像を読んで描く。`TypesetWidget::setShowRegions`（QML は
+  `showRegions`）でページの領域と外部オブジェクトの枠を重ねて描く（テスト用のエディタでは「領域」、Ctrl+R）。
 - `cpp/paint.h`：QPainter で字形の並びを描く関数。
 
 ## 試す
