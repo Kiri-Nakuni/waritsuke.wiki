@@ -24,10 +24,19 @@ for d in &layout.diagnostics { eprintln!("{:?}: {}", d.kind, d.message); }
 
 - ブロック：`Block::Paragraph`・`Heading`（別行・同行・窓見出し `HeadingForm`、副題）・`Quote`（別行の引用）・
   `PageBreak`（改ページ・改丁・改段）・`TitlePage`（扉）・`Object`（ブロックの外部オブジェクト）・`Overlay`・
-  `OverlayEnd`（重ねて描くもの）など。
+  `OverlayEnd`（重ねて描くもの）・`Table`（表）・`Code`（コードブロック）・`Separator`（区切り）・`Contents`（目次）・
+  `Index`（索引）など。引用 `Quote` はブロックを入れ子にでき、囲み（`Frame`）を付けられる。
 - インライン：`InlineKind::Text`・`Ruby`・`TateChuYoko`・`Warichu`・`Emphasis`・`Jidori`・`Scripted`（添え字）・
   `Furiwake`（振分け）・`Note`（注）・`Object`（インラインの外部オブジェクト）・`Kern`・`Space`・`LineBreak`。
 - 段落の設定は `Paragraph::style`、字の書体は `Inline::style`（`InlineStyle`）。
+
+## 目次と索引
+
+`Block::Contents` と `Block::Index` は、組む前に、文書の見出しと索引の項目（`InlineKind::IndexEntry`）からブロックに
+置き換わる。ページ番号は組んだ結果から決めて組み直す。作り方は `Engine::set_generate` に渡す `Generate` で差し替え
+られる（目次は `ContentsEntry`、索引は `IndexItem` の並びを受け取り、ブロックを返す）。既定の作り方
+（`default_contents`・`default_index`）と、読みの比べ方 `index_order`・まとまり `index_group` は公開してあるので、
+差し替える側から一部だけ使える。
 
 ## 設定（`Settings`）
 
