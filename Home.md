@@ -19,9 +19,10 @@ Qt から使う、和文の縦組・横組のインクリメンタル組版ラ�
 | [[waritsuke-texlike]] | テスト用の記法（フロントマター＋LaTeX 風）の解析と、フォントの名前での指定 | core、fontdb |
 | [[waritsuke-qt]] | Qt 6 の層（QML・Widgets・QPainter） | core、texlike、cxx-qt |
 | [[waritsuke-svg]] | 確認用：表示リストを SVG に描く | core |
+| [[waritsuke-xdv]] | 表示リストを XeTeX の XDV に書く（xdvipdfmx で PDF にする） | core |
 
 データの流れ：
 
 ```text
-原稿 ──texlike──▶ Document ──core（Engine）──▶ Layout ──qt / svg──▶ 画面・SVG
+原稿 ──texlike──▶ Document ──core（Engine）──▶ Layout ──qt / svg / xdv──▶ 画面・SVG・XDV（PDF）
 ```

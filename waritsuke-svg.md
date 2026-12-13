@@ -1,6 +1,6 @@
 # waritsuke-svg
 
-確認用の道具。表示リストを SVG に描く。字形は輪郭（パス）にするので、SVG を見る側にフォントは要らない。ライブラリの公開の出力ではない（PDF は v0.14.0 で入れる）。
+確認用の道具。表示リストを SVG に描く。字形は輪郭（パス）にするので、SVG を見る側にフォントは要らない。ライブラリの公開の出力ではない（PDF は [[waritsuke-xdv]] と xdvipdfmx で作る。直接の出力は v0.14.0 で入れる）。
 
 ```bash
 cargo run -p waritsuke-svg --bin waritsuke-render -- tests/fixtures/sample-tate.tex out

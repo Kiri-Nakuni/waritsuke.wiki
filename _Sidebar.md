@@ -5,5 +5,6 @@
 - [[waritsuke-texlike]]
 - [[waritsuke-qt]]
 - [[waritsuke-svg]]
+- [[waritsuke-xdv]]
 - [[文書の整備の計画|Documentation-Plan]]
 - [[計測の記録|Benchmarks]]
